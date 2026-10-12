@@ -117,7 +117,8 @@ export const getResource = async ({
   }
 
   // Create a filename
-  const fileName = catalog._source.slug + extensionTable[format!]
+  // the slug comes from the remote catalog, never let it escape tmpDir
+  const fileName = path.basename(`${catalog._source.slug}`) + extensionTable[format!]
   const filePath = path.join(tmpDir, fileName)
   await log.info(`Downloading resource to ${fileName}`)
 
