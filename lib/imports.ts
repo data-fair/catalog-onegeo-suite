@@ -1,6 +1,7 @@
 import type { CatalogPlugin, GetResourceContext } from '@data-fair/types-catalogs'
 import type { Link, OneGeoSuiteConfig } from '#types'
 import { apiList, extensionTable, formatsList, sortFilterList, sortList } from './list.ts'
+import { oneGeoBaseUrl } from './onegeo-url.ts'
 
 import axios from '@data-fair/lib-node/axios.js'
 
@@ -20,8 +21,9 @@ export const getResource = async ({
   tmpDir,
   log
 }: GetResourceContext<OneGeoSuiteConfig>): ReturnType<CatalogPlugin['getResource']> => {
-  const catalog = (await axios.get(new URL(`fr/indexer/elastic/_search/?q=uuid.keyword:${resourceId}%20AND%20is_metadata:true`, catalogConfig.url).href)).data.hits.hits[0]
-  if (!catalog) throw Error(`resource not found for ${resourceId} in ${catalogConfig.url}`)
+  const baseUrl = oneGeoBaseUrl(catalogConfig.url)
+  const catalog = (await axios.get(`${baseUrl}/fr/indexer/elastic/_search/?q=uuid.keyword:${resourceId}%20AND%20is_metadata:true`)).data.hits.hits[0]
+  if (!catalog) throw Error(`resource not found for ${resourceId} in ${baseUrl}`)
 
   // get origine url
   const axiosPortail = axios.create({
@@ -29,14 +31,14 @@ export const getResource = async ({
       return status >= 200 && status < 500
     }
   })
-  let portail
-  for (const i of ['explorer/fr', 'portail/fr']) {
-    if ((await axiosPortail.get(new URL('explorer/fr', catalogConfig.url).href)).status === 200) {
-      portail = i
+  let origin = ''
+  for (const prefix of ['explorer', 'portail']) {
+    const path = `${prefix}/fr`
+    if ((await axiosPortail.get(`${baseUrl}/${path}`)).status === 200) {
+      origin = `${baseUrl}/${path}/jeux-de-donnees/${catalog._source.slug}/info`
       break
     }
   }
-  const origin = portail ? `${catalogConfig.url}/${portail}/jeux-de-donnees/${catalog._source.slug}/info` : ''
 
   const links: Link[] = catalog._source['metadata-fr'].link.filter((x: Link) => {
     return apiList.includes(x.service) && x.formats.find((y: string) => {

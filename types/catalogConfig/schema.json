@@ -19,10 +19,10 @@
       "x-i18n-description": {
         "fr": "L'URL du catalogue"
       },
-      "pattern": "^https?://.*[^/]$",
-      "errorMessage": "The URL must start with http:// or https:// and must not end with `/`.",
+      "pattern": "^https?://",
+      "errorMessage": "The URL must start with http:// or https://.",
       "x-i18n-errorMessage": {
-        "fr": "L'URL doit commencer par http:// ou https:// et ne pas se terminer par `/`."
+        "fr": "L'URL doit commencer par http:// ou https://."
       },
       "examples": [
         "https://demo.onegeosuite.fr"

@@ -6,10 +6,12 @@ import { logFunctions } from './test-utils.ts'
 
 // Import plugin and use default type like it's done in Catalogs
 import plugin from '../index.ts'
+import { oneGeoBaseUrl } from '../lib/onegeo-url.ts'
 const catalogPlugin: CatalogPlugin = plugin as CatalogPlugin
 
 // Config pour les tests de lecture (list, getResource)
-const catalogConfig = { url: 'https://www.datasud.fr/fr' }
+// le /fr/ final est la forme historique stockée par les anciennes versions du plugin
+const catalogConfig = { url: 'https://www.datasud.fr/fr/' }
 const tmpDir = './data/test/downloads'
 const getResourceParams = {
   catalogConfig,
@@ -21,6 +23,13 @@ const getResourceParams = {
 }
 
 describe('catalog-OneGeoSuite', () => {
+  it('should normalize OneGeoSuite urls', () => {
+    assert.equal(oneGeoBaseUrl('https://www.datasud.fr/fr/'), 'https://www.datasud.fr')
+    assert.equal(oneGeoBaseUrl('https://www.pigma.org/explorer/fr'), 'https://www.pigma.org')
+    assert.equal(oneGeoBaseUrl('https://www.pigma.org/portail/fr/jeux-de-donnees/x/telechargements'), 'https://www.pigma.org')
+    assert.equal(oneGeoBaseUrl('https://host/onegeo/fr'), 'https://host/onegeo')
+  })
+
   it('should list resources from root', async () => {
     const res = await catalogPlugin.list({
       catalogConfig,
