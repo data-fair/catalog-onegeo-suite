@@ -10,7 +10,7 @@ import { oneGeoBaseUrl } from '../lib/onegeo-url.ts'
 const catalogPlugin: CatalogPlugin = plugin as CatalogPlugin
 
 // Config pour les tests de lecture (list, getResource)
-// le /fr/ final est la forme historique stockée par les anciennes versions du plugin
+// the trailing /fr/ is the historical form stored by older versions of the plugin
 const catalogConfig = { url: 'https://www.datasud.fr/fr/' }
 const tmpDir = './data/test/downloads'
 const getResourceParams = {

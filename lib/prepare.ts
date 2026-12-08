@@ -2,6 +2,7 @@ import type { OneGeoSuiteConfig } from '#types'
 import type { OneGeoCapabilities } from './capabilities.ts'
 import type { PrepareContext } from '@data-fair/types-catalogs'
 import axios from '@data-fair/lib-node/axios.js'
+import { oneGeoBaseUrl } from './onegeo-url.ts'
 
 export default async ({ catalogConfig, capabilities, secrets }: PrepareContext<OneGeoSuiteConfig, OneGeoCapabilities>) => {
   if (!catalogConfig.url) {
@@ -39,7 +40,7 @@ export default async ({ catalogConfig, capabilities, secrets }: PrepareContext<O
       if (catalogConfig.usergroup?.id === undefined) {
         throw new Error('An organization is required to publish to OneGeo Suite. Please add an organization in the catalog configuration.')
       }
-      await axios.post(`${catalogConfig.url}/login/signin/`, {
+      await axios.post(`${oneGeoBaseUrl(catalogConfig.url)}/fr/login/signin/`, {
         username: secrets.username,
         password: secrets.password
       })

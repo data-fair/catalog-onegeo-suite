@@ -1,9 +1,10 @@
 import type { AxiosRequestConfig } from 'axios'
 import axios from '@data-fair/lib-node/axios.js'
+import { oneGeoBaseUrl } from './onegeo-url.ts'
 
 export const createOneGeoClient = (baseUrl: string, secrets: any) => {
   let token: string | null = null
-  const client = axios.create({ baseURL: baseUrl })
+  const client = axios.create({ baseURL: `${oneGeoBaseUrl(baseUrl)}/fr/` })
 
   const authenticate = async () => {
     try {

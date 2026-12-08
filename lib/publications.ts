@@ -5,6 +5,7 @@ import type { OneGeoClient } from './onegeo-client.ts'
 
 import { microTemplate } from '@data-fair/lib-utils/micro-template.js'
 import { createOneGeoClient } from './onegeo-client.ts'
+import { oneGeoBaseUrl } from './onegeo-url.ts'
 
 export const publishDataset = async (context: PublishDatasetContext<OneGeoSuiteConfig, OneGeoCapabilities>): ReturnType<CatalogPlugin['publishDataset']> => {
   if (!context.secrets?.username || !context.secrets?.password) {
@@ -64,7 +65,7 @@ const createOrUpdateDataset = async ({ catalogConfig, dataset, publication, publ
       publication.remoteFolder = {
         id: String(finalDatasetId),
         title: res.data.display_name || onegeoDataset.display_name,
-        url: res.data.detail_url || `${catalogConfig.url}/dataset/${publication.remoteFolder.id}`
+        url: res.data.detail_url || `${oneGeoBaseUrl(catalogConfig.url)}/fr/dataset/${publication.remoteFolder.id}`
       }
       await log.info('Update successful on OneGeo Suite')
     } catch (error: any) {
@@ -85,7 +86,7 @@ const createOrUpdateDataset = async ({ catalogConfig, dataset, publication, publ
       publication.remoteFolder = {
         id: String(finalDatasetId),
         title: res.data.display_name,
-        url: res.data.detail_url || `${catalogConfig.url}/dataset/${res.data.id}`
+        url: res.data.detail_url || `${oneGeoBaseUrl(catalogConfig.url)}/fr/dataset/${res.data.id}`
       }
       await log.info(`New dataset created with ID: ${res.data.id}`)
       await addPageLink(client, finalDatasetId, dataset, catalogConfig, publicationSite, log)
